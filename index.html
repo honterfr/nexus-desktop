@@ -658,6 +658,31 @@ function goToDestination(value) {
       url = "https://" + url;
     }
 
+    window.location.href = url;
+    return;
+  }
+
+  const braveURL =
+    "https://search.brave.com/search?q=" +
+    encodeURIComponent(value);
+
+  window.location.href = braveURL;
+}
+  value = value.trim();
+
+  if (!value) return;
+
+  const looksLikeAddress =
+    /^(https?:\/\/)/i.test(value) ||
+    /^[\w-]+(\.[\w-]+)+([/:?#].*)?$/i.test(value);
+
+  if (looksLikeAddress) {
+    let url = value;
+
+    if (!/^https?:\/\//i.test(url)) {
+      url = "https://" + url;
+    }
+
     window.open(url, "_blank", "noopener");
     return;
   }
