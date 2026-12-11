@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEXUS Browser</title>
+
 <style>
 :root {
   --bg: #17151f;
@@ -13,16 +14,22 @@
   --text: #f7f4fc;
   --muted: #b8b1c5;
   --accent: #a78bfa;
+  --border: #393342;
 }
+
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: Arial, sans-serif;
 }
+
 .browser { min-height: 100vh; }
+
 .chrome { background: #211e29; }
+
 .tabrow {
   height: 43px;
   display: flex;
@@ -30,18 +37,21 @@ body {
   padding: 6px 10px 0;
   background: #191720;
 }
+
 .tab {
   background: #302b3b;
   padding: 10px 20px;
   border-radius: 10px 10px 0 0;
   font-size: 13px;
 }
+
 .toolbar {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 10px;
 }
+
 .toolbar button {
   border: 0;
   background: transparent;
@@ -50,6 +60,7 @@ body {
   cursor: pointer;
   padding: 8px;
 }
+
 .address {
   flex: 1;
   display: flex;
@@ -58,6 +69,7 @@ body {
   border-radius: 25px;
   padding: 5px 12px;
 }
+
 .address input {
   flex: 1;
   min-width: 0;
@@ -67,21 +79,26 @@ body {
   outline: 0;
   padding: 7px;
 }
+
 main {
   max-width: 900px;
   margin: auto;
   padding: 65px 20px;
 }
+
 .brand {
   text-align: center;
   margin-bottom: 35px;
 }
+
 .brand h1 {
   font-size: 48px;
   letter-spacing: 5px;
   margin-bottom: 5px;
 }
+
 .brand p { color: var(--muted); }
+
 .searchbox {
   display: flex;
   background: #292532;
@@ -90,6 +107,7 @@ main {
   padding: 10px;
   gap: 10px;
 }
+
 .searchbox input {
   flex: 1;
   min-width: 0;
@@ -100,7 +118,9 @@ main {
   font-size: 16px;
   padding: 8px;
 }
-.searchbox button {
+
+.searchbox button,
+.primary-button {
   background: var(--accent);
   color: #20172f;
   border: 0;
@@ -109,41 +129,198 @@ main {
   font-weight: bold;
   cursor: pointer;
 }
+
 .hint {
   color: var(--muted);
   text-align: center;
   font-size: 12px;
   margin: 12px;
 }
-.section {
-  margin-top: 45px;
+
+.section { margin-top: 45px; }
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
 }
-.section h2 { font-size: 16px; }
+
+.section-header h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.add-button {
+  background: #302b3b;
+  border: 1px solid #51495e;
+  color: white;
+  border-radius: 10px;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+
+.add-button:hover { background: #40394d; }
+
 .shortcuts {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 12px;
 }
+
 .shortcut {
+  position: relative;
   background: var(--panel);
-  border: 1px solid #393342;
+  border: 1px solid var(--border);
   border-radius: 15px;
   padding: 20px 8px;
   color: white;
   text-align: center;
-  cursor: pointer;
   text-decoration: none;
+  min-width: 0;
+  transition: background 0.2s;
 }
+
 .shortcut:hover { background: var(--panel2); }
-.shortcut span {
+
+.shortcut-link {
   display: block;
-  font-size: 25px;
+  color: white;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.shortcut-icon {
+  display: block;
+  font-size: 27px;
   margin-bottom: 10px;
 }
+
+.shortcut-name {
+  font-size: 13px;
+}
+
+.shortcut-actions {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.shortcut-actions button {
+  background: #393344;
+  color: white;
+  border: 1px solid #51495e;
+  border-radius: 7px;
+  padding: 6px 9px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.shortcut-actions button:hover {
+  background: #514765;
+}
+
+.empty-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+  border: 1px dashed #51495e;
+  border-radius: 15px;
+}
+
+/* Website editor */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0,0,0,0.7);
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal.show { display: flex; }
+
+.modal-content {
+  width: 100%;
+  max-width: 400px;
+  background: #24212e;
+  border: 1px solid #51495e;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  font-size: 21px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.field input {
+  width: 100%;
+  background: #17151f;
+  border: 1px solid #51495e;
+  border-radius: 9px;
+  padding: 12px;
+  color: white;
+  outline: none;
+  font-size: 14px;
+}
+
+.field input:focus {
+  border-color: var(--accent);
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.modal-buttons button {
+  flex: 1;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.save-button {
+  background: var(--accent);
+  color: #20172f;
+}
+
+.cancel-button {
+  background: #393344;
+  color: white;
+}
+
 @media(max-width:600px) {
   main { padding: 45px 15px; }
+
   .brand h1 { font-size: 36px; }
-  .shortcuts { grid-template-columns: repeat(3,1fr); }
+
+  .shortcuts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .toolbar { gap: 3px; }
 }
 </style>
 </head>
@@ -190,40 +367,286 @@ main {
   </div>
 
   <div class="section">
-    <h2>Quick links</h2>
-
-    <div class="shortcuts">
-      <a class="shortcut" href="https://www.youtube.com">
-        <span>▶️</span>YouTube
-      </a>
-
-      <a class="shortcut" href="https://www.roblox.com">
-        <span>🎮</span>Roblox
-      </a>
-
-      <a class="shortcut" href="https://discord.com/app">
-        <span>💬</span>Discord
-      </a>
-
-      <a class="shortcut" href="https://github.com">
-        <span>🐙</span>GitHub
-      </a>
-
-      <a class="shortcut" href="https://search.brave.com">
-        <span>🔎</span>Brave
-      </a>
+    <div class="section-header">
+      <h2>Quick links</h2>
+      <button class="add-button" onclick="openEditor()">
+        + Add website
+      </button>
     </div>
+
+    <div class="shortcuts" id="shortcuts"></div>
   </div>
 </main>
 </div>
 
+<!-- Website editor -->
+
+<div class="modal" id="editorModal">
+  <div class="modal-content">
+    <h2 id="editorTitle">Add website</h2>
+
+    <form id="websiteForm">
+      <div class="field">
+        <label for="siteName">Website name</label>
+        <input
+          id="siteName"
+          type="text"
+          placeholder="Example: YouTube"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="siteURL">Website address</label>
+        <input
+          id="siteURL"
+          type="text"
+          placeholder="https://www.youtube.com"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="siteIcon">Website icon / emoji</label>
+        <input
+          id="siteIcon"
+          type="text"
+          placeholder="Example: ▶️"
+          maxlength="12"
+        >
+      </div>
+
+      <div class="modal-buttons">
+        <button type="button" class="cancel-button" onclick="closeEditor()">
+          Cancel
+        </button>
+
+        <button type="submit" class="save-button">
+          Save website
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
+const defaultWebsites = [
+  {
+    name: "YouTube",
+    url: "https://www.youtube.com",
+    icon: "▶️"
+  },
+  {
+    name: "Roblox",
+    url: "https://www.roblox.com",
+    icon: "🎮"
+  },
+  {
+    name: "Discord",
+    url: "https://discord.com/app",
+    icon: "💬"
+  },
+  {
+    name: "GitHub",
+    url: "https://github.com",
+    icon: "🐙"
+  },
+  {
+    name: "Brave",
+    url: "https://search.brave.com",
+    icon: "🔎"
+  }
+];
+
+let websites = loadWebsites();
+let editingIndex = null;
+
+function loadWebsites() {
+  try {
+    const saved = localStorage.getItem("nexusWebsites");
+
+    if (saved !== null) {
+      const parsed = JSON.parse(saved);
+
+      if (Array.isArray(parsed)) {
+        return parsed.filter(site =>
+          site &&
+          typeof site.name === "string" &&
+          typeof site.url === "string" &&
+          typeof site.icon === "string"
+        );
+      }
+    }
+  } catch (error) {
+    console.error("Could not load saved websites:", error);
+  }
+
+  return [...defaultWebsites];
+}
+
+function saveWebsites() {
+  try {
+    localStorage.setItem(
+      "nexusWebsites",
+      JSON.stringify(websites)
+    );
+  } catch (error) {
+    alert("NEXUS could not save your websites in this browser.");
+    console.error(error);
+  }
+}
+
+function renderWebsites() {
+  const container = document.getElementById("shortcuts");
+
+  container.innerHTML = "";
+
+  if (websites.length === 0) {
+    container.innerHTML = `
+      <div class="empty-message">
+        No websites yet. Select "+ Add website" to get started.
+      </div>
+    `;
+    return;
+  }
+
+  websites.forEach((site, index) => {
+    const card = document.createElement("div");
+    card.className = "shortcut";
+
+    const link = document.createElement("a");
+    link.className = "shortcut-link";
+    link.href = site.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    const icon = document.createElement("span");
+    icon.className = "shortcut-icon";
+    icon.textContent = site.icon || "🌐";
+
+    const name = document.createElement("span");
+    name.className = "shortcut-name";
+    name.textContent = site.name;
+
+    link.appendChild(icon);
+    link.appendChild(name);
+
+    const actions = document.createElement("div");
+    actions.className = "shortcut-actions";
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.textContent = "Edit";
+    editButton.addEventListener("click", () => {
+      openEditor(index);
+    });
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.addEventListener("click", () => {
+      deleteWebsite(index);
+    });
+
+    actions.appendChild(editButton);
+    actions.appendChild(deleteButton);
+
+    card.appendChild(link);
+    card.appendChild(actions);
+
+    container.appendChild(card);
+  });
+}
+
+function openEditor(index = null) {
+  editingIndex = index;
+
+  const modal = document.getElementById("editorModal");
+  const title = document.getElementById("editorTitle");
+
+  const nameInput = document.getElementById("siteName");
+  const urlInput = document.getElementById("siteURL");
+  const iconInput = document.getElementById("siteIcon");
+
+  if (index !== null) {
+    const site = websites[index];
+
+    title.textContent = "Edit website";
+    nameInput.value = site.name;
+    urlInput.value = site.url;
+    iconInput.value = site.icon;
+  } else {
+    title.textContent = "Add website";
+    document.getElementById("websiteForm").reset();
+  }
+
+  modal.classList.add("show");
+  nameInput.focus();
+}
+
+function closeEditor() {
+  document.getElementById("editorModal").classList.remove("show");
+  editingIndex = null;
+}
+
+document.getElementById("websiteForm")
+  .addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("siteName").value.trim();
+    let url = document.getElementById("siteURL").value.trim();
+    const icon = document.getElementById("siteIcon").value.trim() || "🌐";
+
+    if (!name || !url) return;
+
+    if (!/^https?:\/\//i.test(url)) {
+      url = "https://" + url;
+    }
+
+    try {
+      const parsedURL = new URL(url);
+
+      if (!["http:", "https:"].includes(parsedURL.protocol)) {
+        throw new Error("Invalid website address");
+      }
+
+      url = parsedURL.href;
+    } catch {
+      alert("Please enter a valid website address.");
+      return;
+    }
+
+    const newWebsite = { name, url, icon };
+
+    if (editingIndex !== null) {
+      websites[editingIndex] = newWebsite;
+    } else {
+      websites.push(newWebsite);
+    }
+
+    saveWebsites();
+    renderWebsites();
+    closeEditor();
+  });
+
+function deleteWebsite(index) {
+  const site = websites[index];
+
+  if (!confirm("Delete " + site.name + " from your Quick Links?")) {
+    return;
+  }
+
+  websites.splice(index, 1);
+
+  saveWebsites();
+  renderWebsites();
+}
+
 function goToDestination(value) {
   value = value.trim();
 
   if (!value) return;
 
-  // Recognize website addresses.
   const looksLikeAddress =
     /^(https?:\/\/)/i.test(value) ||
     /^[\w-]+(\.[\w-]+)+([/:?#].*)?$/i.test(value);
@@ -239,7 +662,6 @@ function goToDestination(value) {
     return;
   }
 
-  // Send all other searches directly to Brave.
   const braveURL =
     "https://search.brave.com/search?q=" +
     encodeURIComponent(value);
@@ -250,6 +672,7 @@ function goToDestination(value) {
 document.getElementById("searchForm")
   .addEventListener("submit", function(event) {
     event.preventDefault();
+
     goToDestination(
       document.getElementById("search").value
     );
@@ -258,10 +681,20 @@ document.getElementById("searchForm")
 document.getElementById("addressForm")
   .addEventListener("submit", function(event) {
     event.preventDefault();
+
     goToDestination(
       document.getElementById("address").value
     );
   });
+
+document.getElementById("editorModal")
+  .addEventListener("click", function(event) {
+    if (event.target === this) {
+      closeEditor();
+    }
+  });
+
+renderWebsites();
 </script>
 
 </body>
