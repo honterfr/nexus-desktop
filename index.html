@@ -337,8 +337,8 @@ main {
     <button onclick="history.forward()" title="Forward">›</button>
     <button onclick="location.reload()" title="Reload">↻</button>
 
-    <form class="address" id="addressForm">
-      <input id="address" placeholder="Search Brave or enter address">
+    <form class="address" id="addressForm" action="https://search.brave.com/search?q=" onsubmit="event.preventDefault(); goToDestination(document.getElementById('address').value); return false;">
+      <input id="address" name="q" placeholder="Search Brave or enter address">
       <button type="submit">↵</button>
     </form>
   </div>
@@ -350,9 +350,10 @@ main {
     <p>Your internet, your way.</p>
   </div>
 
-  <form class="searchbox" id="searchForm">
+  <form class="searchbox" id="searchForm" action="https://search.brave.com/search?q=" onsubmit="event.preventDefault(); goToDestination(document.getElementById('search').value); return false;">
     <input
       id="search"
+      name="q"
       type="text"
       placeholder="Search the web with Brave..."
       autocomplete="off"
@@ -655,7 +656,7 @@ function goToDestination(value) {
       url = "https://" + url;
     }
 
-    window.location.href = url;
+    window.location.replace(url);
     return;
   }
 
@@ -663,25 +664,19 @@ function goToDestination(value) {
     "https://search.brave.com/search?q=" +
     encodeURIComponent(value);
 
-  window.location.href = braveURL;
+  window.location.replace(braveURL);
 }
 
 document.getElementById("searchForm")
   .addEventListener("submit", function(event) {
     event.preventDefault();
-
-    goToDestination(
-      document.getElementById("search").value
-    );
+    goToDestination(document.getElementById("search").value);
   });
 
 document.getElementById("addressForm")
   .addEventListener("submit", function(event) {
     event.preventDefault();
-
-    goToDestination(
-      document.getElementById("address").value
-    );
+    goToDestination(document.getElementById("address").value);
   });
 
 document.getElementById("editorModal")
